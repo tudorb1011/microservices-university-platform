@@ -1,0 +1,38 @@
+# Grading Service Dockerfile
+FROM python:3.11-slim
+
+# Set working directory
+WORKDIR /app
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    gcc \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy requirements
+COPY requirements.txt .
+
+# Install Python dependencies
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy application files
+COPY service_registry.py .
+COPY circuit_breaker.py .
+COPY grading_service/grading_service_app.py .
+
+# Create directory for database
+RUN mkdir -p /app/data
+
+# Initialize registry file
+RUN python -c "import json; open('service_registry.json', 'w').write(json.dumps({'services': {}}))"
+
+# Expose port
+EXPOSE 5004
+
+# Health check
+HEALTHCHECK --interval=10s --timeout=5s --start-period=15s --retries=3 \
+    CMD curl -f http://localhost:5004/health || exit 1
+
+# Run the application
+CMD ["python", "grading_service_app.py"]

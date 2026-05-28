@@ -1,0 +1,628 @@
+{
+  "info": {
+    "name": "University Microservices - Phase 2",
+    "description": "Complete API collection for microservices with API Gateway, Service Discovery, and Circuit Breaker",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Gateway Management",
+      "item": [
+        {
+          "name": "Gateway Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["health"]
+            }
+          }
+        },
+        {
+          "name": "Gateway Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/gateway-info",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["gateway-info"]
+            }
+          }
+        },
+        {
+          "name": "Service Registry Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/registry",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["registry"]
+            }
+          }
+        },
+        {
+          "name": "Discovered Services",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/registry/services",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["registry", "services"]
+            }
+          }
+        },
+        {
+          "name": "Circuit Breaker Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/circuit-breakers",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["circuit-breakers"]
+            }
+          }
+        },
+        {
+          "name": "Reset Circuit Breaker",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/circuit-breakers/grading-service/reset",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["circuit-breakers", "grading-service", "reset"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Student Service",
+      "item": [
+        {
+          "name": "List Students",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/students",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["students"]
+            }
+          }
+        },
+        {
+          "name": "Create Student",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"john.doe@university.edu\",\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"dateOfBirth\": \"2000-01-15\",\n  \"address\": \"123 Main St\",\n  \"phone\": \"555-1234\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/students",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["students"]
+            }
+          }
+        },
+        {
+          "name": "Get Student",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/students/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["students", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Student",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"john.doe.updated@university.edu\",\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe Updated\",\n  \"phone\": \"555-5678\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/students/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["students", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Student Enrollments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/students/1/enrollments",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["students", "1", "enrollments"]
+            }
+          }
+        },
+        {
+          "name": "Enroll in Course",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courseId\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/students/1/enrollments",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["students", "1", "enrollments"]
+            }
+          }
+        },
+        {
+          "name": "Get Student Grades (Circuit Breaker)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/students/1/grades",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["students", "1", "grades"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Professor Service",
+      "item": [
+        {
+          "name": "List Professors",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/professors",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["professors"]
+            }
+          }
+        },
+        {
+          "name": "Create Professor",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"jane.smith@university.edu\",\n  \"firstName\": \"Jane\",\n  \"lastName\": \"Smith\",\n  \"specialization\": \"Computer Science\",\n  \"department\": \"Engineering\",\n  \"phone\": \"555-5678\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/professors",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["professors"]
+            }
+          }
+        },
+        {
+          "name": "Get Professor",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/professors/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["professors", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Professor",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Jane\",\n  \"lastName\": \"Smith Updated\",\n  \"department\": \"Computer Science\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/professors/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["professors", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Professor Courses",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/professors/1/courses",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["professors", "1", "courses"]
+            }
+          }
+        },
+        {
+          "name": "Assign Course to Professor",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courseId\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/professors/1/courses",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["professors", "1", "courses"]
+            }
+          }
+        },
+        {
+          "name": "Unassign Course from Professor",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/professors/1/courses/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["professors", "1", "courses", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Course Service",
+      "item": [
+        {
+          "name": "List Courses",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/courses",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["courses"]
+            }
+          }
+        },
+        {
+          "name": "Create Course",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"CS101\",\n  \"title\": \"Introduction to Computer Science\",\n  \"description\": \"Basic concepts of computer science\",\n  \"credits\": 3,\n  \"semester\": \"Fall2024\",\n  \"capacity\": 30\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/courses",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["courses"]
+            }
+          }
+        },
+        {
+          "name": "Get Course",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/courses/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["courses", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Course",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Advanced Computer Science\",\n  \"credits\": 4\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/courses/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["courses", "1"]
+            }
+          }
+        },
+        {
+          "name": "Assign Professor to Course",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5000/courses/1/professor/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["courses", "1", "professor", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Course Prerequisites",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/courses/1/prerequisites",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["courses", "1", "prerequisites"]
+            }
+          }
+        },
+        {
+          "name": "Add Course Prerequisite",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prerequisiteCourseId\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/courses/2/prerequisites",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["courses", "2", "prerequisites"]
+            }
+          }
+        },
+        {
+          "name": "Enroll Student in Course",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/courses/1/enroll",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["courses", "1", "enroll"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Grading Service",
+      "item": [
+        {
+          "name": "Add Grade",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": 1,\n  \"courseId\": 1,\n  \"score\": 85.5,\n  \"submissionDate\": \"2024-12-01\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/grades",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["grades"]
+            }
+          }
+        },
+        {
+          "name": "Get Grade",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/grades/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["grades", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Grade",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"score\": 90.0\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/grades/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["grades", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Student Grades",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/grades/student/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["grades", "student", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Course Grades",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/grades/course/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["grades", "course", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Student Statistics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/statistics/student/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["statistics", "student", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Course Statistics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/statistics/course/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["statistics", "course", "1"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

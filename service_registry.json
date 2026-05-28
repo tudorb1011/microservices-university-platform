@@ -1,0 +1,68 @@
+{
+  "services": {
+    "student-service": [
+      {
+        "instanceId": "student-service-instance-1",
+        "host": "localhost",
+        "port": 5001,
+        "url": "http://localhost:5001",
+        "status": "UP",
+        "registeredAt": "2026-01-14T13:45:40.308826",
+        "lastHeartbeat": "2026-01-14T13:46:20.320980",
+        "metadata": {
+          "type": "Student Management",
+          "description": "Manages student data and enrollments"
+        },
+        "healthCheckUrl": "http://localhost:5001/health"
+      }
+    ],
+    "professor-service": [
+      {
+        "instanceId": "professor-service-instance-1",
+        "host": "localhost",
+        "port": 5002,
+        "url": "http://localhost:5002",
+        "status": "UP",
+        "registeredAt": "2026-01-14T13:45:40.277604",
+        "lastHeartbeat": "2026-01-14T13:45:50.285266",
+        "metadata": {
+          "type": "Professor Management",
+          "description": "Manages faculty members and course assignments"
+        },
+        "healthCheckUrl": "http://localhost:5002/health"
+      }
+    ],
+    "course-service": [
+      {
+        "instanceId": "course-service-instance-1",
+        "host": "localhost",
+        "port": 5003,
+        "url": "http://localhost:5003",
+        "status": "UP",
+        "registeredAt": "2026-01-14T13:45:40.281581",
+        "lastHeartbeat": "2026-01-14T13:46:20.294617",
+        "metadata": {
+          "type": "Course Management",
+          "description": "Manages courses, curricula, and course information"
+        },
+        "healthCheckUrl": "http://localhost:5003/health"
+      }
+    ],
+    "grading-service": [
+      {
+        "instanceId": "grading-service-instance-1",
+        "host": "localhost",
+        "port": 5004,
+        "url": "http://localhost:5004",
+        "status": "UP",
+        "registeredAt": "2026-01-14T13:45:40.318566",
+        "lastHeartbeat": "2026-01-14T13:46:20.325385",
+        "metadata": {
+          "type": "Grading Management",
+          "description": "Manages student grades and academic records"
+        },
+        "healthCheckUrl": "http://localhost:5004/health"
+      }
+    ]
+  }
+}

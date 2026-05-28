@@ -1,0 +1,113 @@
+services:
+  api-gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile.gateway
+    container_name: api-gateway
+    ports:
+      - "8000:8000"
+    environment:
+      - FLASK_ENV=production
+    depends_on:
+      student-service:
+        condition: service_healthy
+      professor-service:
+        condition: service_healthy
+      course-service:
+        condition: service_healthy
+      grading-service:
+        condition: service_healthy
+    volumes:
+      - ./service_registry.json:/app/service_registry.json
+    networks:
+      - microservices-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  student-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.student
+    container_name: student-service
+    ports:
+      - "5001:5001"
+    environment:
+      - FLASK_ENV=production
+    volumes:
+      - ./service_registry.json:/app/service_registry.json
+    networks:
+      - microservices-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5001/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  professor-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.professor
+    container_name: professor-service
+    ports:
+      - "5002:5002"
+    environment:
+      - FLASK_ENV=production
+    volumes:
+      - ./service_registry.json:/app/service_registry.json
+    networks:
+      - microservices-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5002/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  course-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.course
+    container_name: course-service
+    ports:
+      - "5003:5003"
+    environment:
+      - FLASK_ENV=production
+    volumes:
+      - ./service_registry.json:/app/service_registry.json
+    networks:
+      - microservices-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5003/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  grading-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.grading
+    container_name: grading-service
+    ports:
+      - "5004:5004"
+    environment:
+      - FLASK_ENV=production
+    volumes:
+      - ./service_registry.json:/app/service_registry.json
+    networks:
+      - microservices-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5004/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+networks:
+  microservices-network:
+    driver: bridge
